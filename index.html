@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Animated Hamburger Menu - Sundar Wala</title>
+<style>
+    * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Segoe UI', sans-serif; }
+  body {
+    height: 100vh;
+    background: linear-gradient(135deg, #ff6a88, #a06bff, #4facfe);
+    overflow: hidden;
+    color: white;
+  }
+
+  /* Top Bar */
+  .navbar {
+    padding: 20px 25px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+  .logo { font-size: 24px; font-weight: 800; letter-spacing: 1px; }
+  .logo span { color: #ffe259; }
+
+  /* Gol Sundar Button */
+  .menu-btn {
+    width: 55px; height: 55px;
+    background: white;
+    border: none; border-radius: 50%;
+    cursor: pointer;
+    display: flex; flex-direction: column;
+    align-items: center; justify-content: center;
+    gap: 6px;
+    box-shadow: 0 8px 20px rgba(0,0,0,0.25);
+    transition: 0.4s;
+    z-index: 100;
+    position: relative;
+  }
+  .menu-btn span {
+    display: block;
+    width: 26px; height: 3px;
+    background: #a06bff;
+    border-radius: 10px;
+    transition: 0.4s;
+  }
+  .menu-btn.active { transform: rotate(90deg); }
+  .menu-btn.active span:nth-child(1) {
+    transform: translateY(9px) rotate(45deg);
+    background: #ff6a88;
+  }
+  .menu-btn.active span:nth-child(2) { opacity: 0; }
+  .menu-btn.active span:nth-child(3) {
+    transform: translateY(-9px) rotate(-45deg);
+    background: #ff6a88;
+  }
+
+  /* Full Screen Menu */
+  .menu {
+    position: fixed;
+    top: 0; left: 0;
+    width: 100%; height: 100%;
+    background: rgba(255,255,255,0.95);
+    display: flex; flex-direction: column;
+    align-items: center; justify-content: center;
+    gap: 18px;
+    clip-path: circle(0% at 92% 5%);
+    transition: 0.6s;
+  }
+  .menu.open { clip-path: circle(150% at 92% 5%); }
+  .menu a {
+    font-size: 32px; font-weight: 700;
+    color: #333; text-decoration: none;
+    transition: 0.3s;
+  }
+  .menu a:hover { color: #ff6a88; transform: scale(1.1); }
+  .menu p { color: #888; margin-top: 10px; }
+
+  /* Center Content */
+  .content {
+    text-align: center;
+    margin-top: 80px;
+    padding: 0 20px;
+  }
+  .content h1 { font-size: 38px; line-height: 1.2; }
+  .content p { margin-top: 15px; font-size: 17px; opacity: 0.9; }
+  .btn {
+    display: inline-block;
+    margin-top: 25px;
+    background: white; color: #a06bff;
+    padding: 13px 28px; border-radius: 30px;
+    font-weight: 700; text-decoration: none;
+    box-shadow: 0 8px 20px rgba(0,0,0,0.2);
+  }
+</style>
+</head>
+<body>
+
+<div class="navbar">
+  <div class="logo">Ascho<span>.</span></div>
+  <button class="menu-btn" id="menuBtn">
+    <span></span>
+    <span></span>
+    <span></span>
+  </button>
+</div>
+
+<div class="menu" id="menu">
+  <a href="#">🏠 Home</a>
+  <a href="#">✨ About</a>
+  <a href="#">💻 Projects</a>
+  <a href="#">📞 Contact</a>
+  <p>Made by AschoMaryam | HTML • CSS • JavaScript</p>
+</div>
+
+<div class="content">
+  <h1>Animated Hamburger<br>Menu Icon</h1>
+  <p>Click the round button above ✨<br>The icon will rotate, turn into an X, and the full menu will open.</p>
+  <a class="btn" href="#" onclick="document.getElementById('menuBtn').click(); return false;">Menu Khol ke Dekho →</a>
+</div>
+
+<script>
+  const btn = document.getElementById('menuBtn');
+  const menu = document.getElementById('menu');
+  btn.addEventListener('click', () => {
+    btn.classList.toggle('active');
+    menu.classList.toggle('open');
+  });
+</script>
+
+</body>
+</html>
